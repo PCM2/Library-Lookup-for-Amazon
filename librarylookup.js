@@ -201,7 +201,7 @@ if (disc) {
 			'directors' : disc.directors
 			},
 			function(data) {
-				// Book link (if any) first, then the disc link.
+				// The disc link (or a "couldn't check" message).
 				(data && data.links || []).forEach(insertLink);
 			}
 	);

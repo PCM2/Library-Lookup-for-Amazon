@@ -69,8 +69,8 @@ function isAvailable(bib) {
 	return availability.statusType === 'AVAILABLE' && availability.availableCopies > 0;
 }
 
-// Builds the link text for a matched bib. On movie pages, noun names what
-// was found ("book", "Blu-ray", "DVD") so the two links can't be confused;
+// Builds the link text for a matched bib. On movie pages, noun names the
+// format found ("Blu-ray", "DVD"), which may differ from the Amazon page's;
 // book pages pass nothing and get the original wording.
 function labelFor(bib, library, noun) {
 	var availability = bib.availability || {};
@@ -248,76 +248,6 @@ function bibFullTitle(bib) {
 	return info.title+(info.subtitle ? ': '+info.subtitle : '');
 }
 
-// Subtitles of books that share a film's title but aren't the novel it was
-// made from: screenplays, companions, study guides and the like. (Movie
-// tie-in editions of the novel are fine, so "movie"/"tie-in" aren't here.)
-var NOT_SOURCE_BOOK_RE = /\b(screenplays?|scripts?|companion|guide|making of|art of|cookbook|recipes|summary|analysis|study|workbook|coloring|activity|sticker|trivia|quiz)\b/i;
-
-// Finds the novel a film was based on, or null. The library's catalog
-// doesn't link films to their source books, so this looks for fiction
-// with exactly the film's title, and accepts it only when the author is
-// unambiguous:
-//   - one author: accepted. This leaves out Casablanca (only a
-//     nonfiction cookbook has that title) and Sahara (only nonfiction
-//     travel books), while finding The Da Vinci Code, Jurassic Park, etc.
-//   - several authors: accepted only if one author's book is far more
-//     widely rated (Alcott's Little Women vs. a critical study cataloged as
-//     fiction; Frank vs. Brian Herbert for Dune). Toy Story's
-//     tie-in picture books have almost no ratings, so they're rejected.
-// Ratings counts are shared across BiblioCommons libraries but sometimes
-// missing, which is why a lone author doesn't need them.
-async function findSourceBook(library, titles) {
-	for (var i = 0; i < titles.length; i++) {
-		var wanted = normalizeTitle(titles[i]);
-		var bibs = (await searchBibs(library, titleQuery(titles[i]), {
-			searchType: 'title',
-			f_FORMAT: 'BK'
-		})).filter(function(b) {
-			var info = b.briefInfo || {};
-			var sub = info.subtitle || '';
-			return normalizeTitle(info.title) === wanted
-				&& info.contentType === 'FICTION'
-				&& !INSTALLMENT_RE.test(sub)
-				&& !NOT_SOURCE_BOOK_RE.test(sub);
-		});
-		if (!bibs.length) {
-			continue;
-		}
-
-		// Group by author, tracking each author's best-rated record. Use
-		// the max rather than a sum: editions of one work share a count.
-		var byAuthor = {};
-		bibs.forEach(function(b) {
-			var author = normalizeTitle((b.briefInfo.authors || [])[0]);
-			var count = (b.briefInfo.rating && b.briefInfo.rating.totalCount) || 0;
-			var entry = byAuthor[author] = byAuthor[author] || { bibs: [], ratings: 0 };
-			entry.bibs.push(b);
-			entry.ratings = Math.max(entry.ratings, count);
-		});
-		var authors = Object.keys(byAuthor).sort(function(a, b) {
-			return byAuthor[b].ratings - byAuthor[a].ratings;
-		});
-		var top = byAuthor[authors[0]];
-		if (authors.length > 1) {
-			var runnerUp = byAuthor[authors[1]].ratings;
-			if (!authors[0] || top.ratings < 50 || top.ratings < 5 * runnerUp) {
-				return null;
-			}
-		}
-
-		return top.bibs.slice().sort(function(a, b) {
-			return (isAvailable(b) ? 1 : 0) - (isAvailable(a) ? 1 : 0);
-		})[0];
-	}
-	return null;
-}
-
-// "Brown, Dan" -> "Dan Brown".
-function displayAuthor(author) {
-	var m = String(author || '').match(/^([^,]+),\s*(.+)$/);
-	return m ? m[2]+' '+m[1] : String(author || '');
-}
-
 // Finds the disc itself: by UPC when Amazon gave one, then by exact title.
 // Returns { bib, viaTitle } or null.
 async function findDisc(library, upc, titles, format, directors) {
@@ -353,10 +283,9 @@ async function findDisc(library, upc, titles, format, directors) {
 	return null;
 }
 
-// Lookup for DVD/Blu-ray pages. Returns { links: [...] } with up to two
-// links, each shaped like doLookup's result: the book the film is based on
-// first (that's usually what people are after), then the disc itself.
-// Returns null if neither is in the catalog.
+// Lookup for DVD/Blu-ray pages. Returns { links: [...] } holding one link
+// for the disc, shaped like doLookup's result, or null if the disc isn't
+// in the catalog.
 async function doDiscLookup(info) {
 	var library = await getSelectedLibrary();
 	var format = info.format === 'BLURAY' ? 'BLURAY' : 'DVD';
@@ -373,35 +302,20 @@ async function doDiscLookup(info) {
 		return null;
 	}
 
-	var cacheId = 'disc2:'+format+':'+(upc || 'title:'+normalizeTitle(titles[0]));
+	var cacheId = 'disc3:'+format+':'+(upc || 'title:'+normalizeTitle(titles[0]));
 	var cached = await getCachedLookup(library.slug, cacheId);
 	if (cached) {
 		return cached;
 	}
 
-	// Run both searches at once. A failed book search just means no book
-	// link; a failed disc search shows the usual "couldn't check" message.
-	var results = await Promise.all([
-		findSourceBook(library, titles).catch(function(err) {
-			console.error('Library Lookup: book search failed for "'+titles[0]+'":', err);
-			return null;
-		}),
-		findDisc(library, upc, titles, format, directors).then(
-			function(found) { return { found: found }; },
-			function(err) { return { error: err }; }
-		)
-	]);
-	var book = results[0], disc = results[1];
+	// Only the disc is searched for. A book that shares the movie's title
+	// isn't necessarily its source (Robert Stone's novel Dog Soldiers vs.
+	// the 2002 werewolf film), and the catalog can't tell the difference.
+	var disc = await findDisc(library, upc, titles, format, directors).then(
+		function(found) { return { found: found }; },
+		function(err) { return { error: err }; }
+	);
 	var links = [];
-
-	if (book) {
-		var author = displayAuthor((book.briefInfo.authors || [])[0]);
-		links.push({
-			'hrefTitle': bibFullTitle(book)+(author ? ' by '+author : '')+' (book with the same title as this movie)',
-			'aLabel': labelFor(book, library, 'book'),
-			'searchHref': llRecordURL(library, book.id || book.briefInfo.id)
-		});
-	}
 
 	if (disc.error) {
 		console.error('Library Lookup: disc lookup failed for '+(upc ? 'UPC '+upc : '"'+titles[0]+'"')+':', disc.error);
