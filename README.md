@@ -44,7 +44,7 @@ Amazon occasionally changes its product page UI, which can break how this extens
 
 ### Changelog
 
-**0.6.1**
+**0.6.1** (2026-12-02)
 - Disc pages no longer show a link to a book with the same title as the movie. Library catalogs don't record which book a film was based on, and a shared title isn't enough (the *Dog Soldiers* werewolf movie was linked to Robert Stone's unrelated novel). Disc pages now show only disc links.
 - When the library has both the DVD and the Blu-ray of a movie, both are listed, with the format of the Amazon page first. Previously only one was shown.
 
