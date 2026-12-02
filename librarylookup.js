@@ -201,7 +201,8 @@ if (disc) {
 			'directors' : disc.directors
 			},
 			function(data) {
-				// The disc link (or a "couldn't check" message).
+				// Disc links: the page's format first, then the other
+				// format (or a "couldn't check" message).
 				(data && data.links || []).forEach(insertLink);
 			}
 	);

@@ -10,7 +10,7 @@ Note that because the book lookup portion of the plugin is keyed off ISBN, it do
 
 ### Movies and TV on DVD and Blu-ray
 
-As of version 0.6.0, the extension also provides beta support for Amazon's DVD, Blu-ray, and 4K disc listings. Discs don't have ISBNs, so it uses the disc's UPC instead, which Amazon often lists as the "Item model number" under Product Details. That finds the exact disc in the library's catalog. Some listings don't show a UPC (many older and boutique releases put a catalog number there instead), and sometimes the library owns a different edition. In those cases the extension falls back to searching the library's DVDs and Blu-rays for an exact title match. The link always says which format the library has (e.g. "The DVD is available"). For a title match, hovering over the link notes that it may be a different edition. The link opens the matching record in the library's catalog.
+As of version 0.6.0, the extension also provides beta support for Amazon's DVD, Blu-ray, and 4K disc listings. Discs don't have ISBNs, so it uses the disc's UPC instead, which Amazon often lists as the "Item model number" under Product Details. That finds the exact disc in the library's catalog. Some listings don't show a UPC (many older and boutique releases put a catalog number there instead), and sometimes the library owns a different edition. In those cases the extension falls back to searching the library's DVDs and Blu-rays for an exact title match. The link always says which format the library has (e.g. "The DVD is available"). For a title match, hovering over the link notes that it may be a different edition. The link opens the matching record in the library's catalog. If the library has both the DVD and the Blu-ray, both are listed, with the format you're looking at first.
 
 ### Choosing your library
 
@@ -45,7 +45,8 @@ Amazon occasionally changes its product page UI, which can break how this extens
 ### Changelog
 
 **0.6.1**
-- Disc pages no longer show a link to a book with the same title as the movie. Library catalogs don't record which book a film was based on, and a shared title isn't enough (the *Dog Soldiers* werewolf movie was linked to Robert Stone's unrelated novel). Disc pages now show only the disc link.
+- Disc pages no longer show a link to a book with the same title as the movie. Library catalogs don't record which book a film was based on, and a shared title isn't enough (the *Dog Soldiers* werewolf movie was linked to Robert Stone's unrelated novel). Disc pages now show only disc links.
+- When the library has both the DVD and the Blu-ray of a movie, both are listed, with the format of the Amazon page first. Previously only one was shown.
 
 **0.6.0** (2026-11-22)
 - Added DVD and Blu-ray support: disc listings are looked up by UPC (from Amazon's "Item model number"), falling back to an exact-title search of the library's DVDs and Blu-rays when there's no UPC or no exact match. Disc links always name the format (DVD or Blu-ray) and open the matching catalog record. When the library has a novel with the movie's title, a book link appears first.

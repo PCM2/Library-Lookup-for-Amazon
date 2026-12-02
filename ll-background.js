@@ -248,44 +248,82 @@ function bibFullTitle(bib) {
 	return info.title+(info.subtitle ? ': '+info.subtitle : '');
 }
 
-// Finds the disc itself: by UPC when Amazon gave one, then by exact title.
-// Returns { bib, viaTitle } or null.
-async function findDisc(library, upc, titles, format, directors) {
-	var bib = null;
-
-	if (upc) {
-		// Some libraries index only the 12-digit form, others only the
-		// zero-padded 13-digit form, so try both.
-		var forms = [upc.padStart(12, '0'), upc.padStart(13, '0')]
-			.filter(function(f, i, all) { return all.indexOf(f) === i; });
-		for (var i = 0; i < forms.length && !bib; i++) {
-			var hits = (await searchBibs(library, forms[i])).filter(function(b) {
-				return bibUPCs(b).indexOf(upc) !== -1;
-			});
-			if (hits.length) {
-				bib = pickBestDisc(hits, format, directors);
-			}
-		}
-		if (bib) {
-			return { bib: bib, viaTitle: false };
-		}
-	}
-
-	for (var j = 0; j < titles.length; j++) {
-		var titleHits = filterTitleMatches(await searchBibs(library, titleQuery(titles[j]), {
-			searchType: 'title',
-			f_FORMAT: 'DVD|BLURAY'
-		}), normalizeTitle(titles[j]));
-		if (titleHits.length) {
-			return { bib: pickBestDisc(titleHits, format, directors), viaTitle: true };
+// The exact disc by UPC, or null. Some libraries index only the 12-digit
+// form, others only the zero-padded 13-digit form, so try both.
+async function findDiscByUPC(library, upc, format, directors) {
+	var forms = [upc.padStart(12, '0'), upc.padStart(13, '0')]
+		.filter(function(f, i, all) { return all.indexOf(f) === i; });
+	for (var i = 0; i < forms.length; i++) {
+		var hits = (await searchBibs(library, forms[i])).filter(function(b) {
+			return bibUPCs(b).indexOf(upc) !== -1;
+		});
+		if (hits.length) {
+			return pickBestDisc(hits, format, directors);
 		}
 	}
 	return null;
 }
 
-// Lookup for DVD/Blu-ray pages. Returns { links: [...] } holding one link
-// for the disc, shaped like doLookup's result, or null if the disc isn't
-// in the catalog.
+// Discs with the exact title, best one per format, keyed by format
+// ({ DVD: bib, BLURAY: bib }). Tries each candidate title in turn and stops
+// at the first that matches anything.
+async function findDiscsByTitle(library, titles, format, directors) {
+	for (var j = 0; j < titles.length; j++) {
+		var titleHits = filterTitleMatches(await searchBibs(library, titleQuery(titles[j]), {
+			searchType: 'title',
+			f_FORMAT: 'DVD|BLURAY'
+		}), normalizeTitle(titles[j]));
+		if (!titleHits.length) {
+			continue;
+		}
+		var groups = {};
+		titleHits.forEach(function(b) {
+			var f = b.briefInfo.format;
+			(groups[f] = groups[f] || []).push(b);
+		});
+		var best = {};
+		Object.keys(groups).forEach(function(f) {
+			best[f] = pickBestDisc(groups[f], format, directors);
+		});
+		return best;
+	}
+	return {};
+}
+
+// Finds the library's copies of the disc, one per format, so a DVD page can
+// also mention the Blu-ray and vice versa. The UPC match (the exact disc)
+// wins for its format; title matches fill in the others. Both searches always
+// run. Returns { found: [{ bib, viaTitle }, ...], error }, with the page's
+// format first; error is set if either search failed.
+async function findDiscs(library, upc, titles, format, directors) {
+	var results = await Promise.all([
+		upc ? findDiscByUPC(library, upc, format, directors).then(
+			function(bib) { return { bib: bib }; },
+			function(err) { return { error: err }; }
+		) : { bib: null },
+		findDiscsByTitle(library, titles, format, directors).then(
+			function(best) { return { best: best }; },
+			function(err) { return { best: {}, error: err }; }
+		)
+	]);
+	var byUPC = results[0], byTitle = results[1];
+
+	var byFormat = {};
+	Object.keys(byTitle.best).forEach(function(f) {
+		byFormat[f] = { bib: byTitle.best[f], viaTitle: true };
+	});
+	if (byUPC.bib) {
+		byFormat[byUPC.bib.briefInfo.format] = { bib: byUPC.bib, viaTitle: false };
+	}
+	var found = Object.keys(byFormat).sort(function(a, b) {
+		return (b === format) - (a === format);
+	}).map(function(f) { return byFormat[f]; });
+	return { found: found, error: byUPC.error || byTitle.error || null };
+}
+
+// Lookup for DVD/Blu-ray pages. Returns { links: [...] } with a link for
+// each disc format the library has (the page's format first), shaped like
+// doLookup's result, or null if the disc isn't in the catalog.
 async function doDiscLookup(info) {
 	var library = await getSelectedLibrary();
 	var format = info.format === 'BLURAY' ? 'BLURAY' : 'DVD';
@@ -302,7 +340,7 @@ async function doDiscLookup(info) {
 		return null;
 	}
 
-	var cacheId = 'disc3:'+format+':'+(upc || 'title:'+normalizeTitle(titles[0]));
+	var cacheId = 'disc4:'+format+':'+(upc || 'title:'+normalizeTitle(titles[0]));
 	var cached = await getCachedLookup(library.slug, cacheId);
 	if (cached) {
 		return cached;
@@ -311,37 +349,36 @@ async function doDiscLookup(info) {
 	// Only the disc is searched for. A book that shares the movie's title
 	// isn't necessarily its source (Robert Stone's novel Dog Soldiers vs.
 	// the 2002 werewolf film), and the catalog can't tell the difference.
-	var disc = await findDisc(library, upc, titles, format, directors).then(
-		function(found) { return { found: found }; },
-		function(err) { return { error: err }; }
-	);
-	var links = [];
+	var discs = await findDiscs(library, upc, titles, format, directors);
 
-	if (disc.error) {
-		console.error('Library Lookup: disc lookup failed for '+(upc ? 'UPC '+upc : '"'+titles[0]+'"')+':', disc.error);
-		links.push({
-			'hrefTitle': null,
-			'aLabel': "Couldn't check the "+library.name+" Library right now. Try again later.",
-			'searchHref': llSearchURL(library)+encodeURIComponent(upc || titles[0])
-		});
-		// Don't cache: the next page load should retry.
-		return { links: links };
+	if (discs.error) {
+		console.error('Library Lookup: disc lookup failed for '+(upc ? 'UPC '+upc : '"'+titles[0]+'"')+':', discs.error);
+		if (!discs.found.length) {
+			// Don't cache: the next page load should retry.
+			return { links: [{
+				'hrefTitle': null,
+				'aLabel': "Couldn't check the "+library.name+" Library right now. Try again later.",
+				'searchHref': llSearchURL(library)+encodeURIComponent(upc || titles[0])
+			}] };
+		}
 	}
 
-	if (disc.found) {
-		var bib = disc.found.bib;
-		links.push({
-			'hrefTitle': bibFullTitle(bib)+(disc.found.viaTitle ? ' (matched by title; may be a different edition)' : ''),
-			'aLabel': labelFor(bib, library, DISC_FORMAT_NAMES[bib.briefInfo.format] || 'disc'),
-			'searchHref': llRecordURL(library, bib.id || bib.briefInfo.id)
-		});
-	}
+	var links = discs.found.map(function(d) {
+		return {
+			'hrefTitle': bibFullTitle(d.bib)+(d.viaTitle ? ' (matched by title; may be a different edition)' : ''),
+			'aLabel': labelFor(d.bib, library, DISC_FORMAT_NAMES[d.bib.briefInfo.format] || 'disc'),
+			'searchHref': llRecordURL(library, d.bib.id || d.bib.briefInfo.id)
+		};
+	});
 
 	if (!links.length) {
 		return null;
 	}
 	var data = { links: links };
-	await setCachedLookup(library.slug, cacheId, data);
+	// A partial result (one search failed) isn't cached, so a reload retries.
+	if (!discs.error) {
+		await setCachedLookup(library.slug, cacheId, data);
+	}
 	return data;
 }
 
