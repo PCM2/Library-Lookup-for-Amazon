@@ -190,35 +190,44 @@ function insertLink(data) {
 // Good, the Bad and the Ugly), and older discs often have all-digit ASINs
 // that look like ISBN-10s in the URL. Either would send a disc page down
 // the book path, which finds nothing.
+// Sends a lookup to the service worker. Reading chrome.runtime.lastError
+// marks a failed delivery as handled (e.g. the worker didn't answer), and
+// the try/catch covers tabs left open across an extension update or
+// reload, where sendMessage throws "Extension context invalidated".
+function lookup(message, onData) {
+	try {
+		chrome.runtime.sendMessage(message, function(data) {
+			if (chrome.runtime.lastError) {
+				return;
+			}
+			if (data) {
+				onData(data);
+			}
+		});
+	} catch (err) {
+		// Nothing to show; the next page load gets a fresh content script.
+	}
+}
+
 var disc = findDiscInfo();
 if (disc) {
-	chrome.runtime.sendMessage(
-			{
-			'action' : 'doDiscLookup',
-			'upc' : disc.upc,
-			'titles' : disc.titles,
-			'format' : disc.format,
-			'directors' : disc.directors
-			},
-			function(data) {
-				// Disc links: the page's format first, then the other
-				// format (or a "couldn't check" message).
-				(data && data.links || []).forEach(insertLink);
-			}
+	lookup(
+		{
+		'action' : 'doDiscLookup',
+		'upc' : disc.upc,
+		'titles' : disc.titles,
+		'format' : disc.format,
+		'directors' : disc.directors
+		},
+		function(data) {
+			// Disc links: the page's format first, then the other
+			// format (or a "couldn't check" message).
+			(data.links || []).forEach(insertLink);
+		}
 	);
 } else {
 	var isbn = findISBN();
 	if (isbn) {
-		chrome.runtime.sendMessage(
-				{
-				'action' : 'doLookup',
-				'isbn' : isbn
-				},
-				function(data) {
-					if (data) {
-						insertLink(data);
-					}
-				}
-		);
+		lookup({ 'action' : 'doLookup', 'isbn' : isbn }, insertLink);
 	}
 }

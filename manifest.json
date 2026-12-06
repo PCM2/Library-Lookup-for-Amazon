@@ -9,7 +9,7 @@
     "https://gateway.bibliocommons.com/*"
   ],
   "homepage_url": "http://fatalexception.org/download/LibraryLookup-SF.crx",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "options_ui": {
     "page": "options.html",
     "open_in_tab": true
