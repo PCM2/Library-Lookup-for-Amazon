@@ -167,6 +167,42 @@ function findDiscInfo() {
 	return { upc: upc, titles: titles, format: format, directors: directors };
 }
 
+// For book pages: candidate titles and the authors, sent along with the
+// ISBN so the background can fall back to a title + author search when the
+// library doesn't own this exact edition (e.g. it has the hardcover and
+// this is the paperback). Series names and the like in parentheses are
+// dropped; the part before a colon is a second candidate ("The Ruins: A
+// Novel" -> "The Ruins").
+function findBookInfo() {
+	var titles = [];
+	var titleEl = document.getElementById('productTitle');
+	var title = titleEl ? titleEl.textContent
+		.replace(/\[[^\]]*\]|\([^)]*\)/g, ' ')
+		.replace(/\s+/g, ' ')
+		.trim() : '';
+	if (title) {
+		titles.push(title);
+		var beforeColon = title.split(':')[0].trim();
+		if (beforeColon && beforeColon !== title) {
+			titles.push(beforeColon);
+		}
+	}
+
+	// Byline text reads like "Scott Smith (Author), Jane Doe (Narrator)".
+	var authors = [];
+	var byline = document.getElementById('bylineInfo');
+	if (byline) {
+		var re = /([^,()]+?)\s*\(Author\)/g, am;
+		var text = byline.textContent.replace(/\s+/g, ' ');
+		while ((am = re.exec(text))) {
+			authors.push(am[1].replace(/^\s*by\s+/i, ''));
+		}
+	}
+	authors = authors.map(function(a) { return a.trim(); }).filter(Boolean);
+
+	return { titles: titles, authors: authors };
+}
+
 function insertLink(data) {
 	var div = document.getElementById('bylineInfo');
 	if (!div) {
@@ -228,6 +264,12 @@ if (disc) {
 } else {
 	var isbn = findISBN();
 	if (isbn) {
-		lookup({ 'action' : 'doLookup', 'isbn' : isbn }, insertLink);
+		var book = findBookInfo();
+		lookup({
+			'action' : 'doLookup',
+			'isbn' : isbn,
+			'titles' : book.titles,
+			'authors' : book.authors
+		}, insertLink);
 	}
 }

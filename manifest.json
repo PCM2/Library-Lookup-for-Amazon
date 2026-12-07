@@ -8,8 +8,9 @@
   "host_permissions": [
     "https://gateway.bibliocommons.com/*"
   ],
-  "homepage_url": "http://fatalexception.org/download/LibraryLookup-SF.crx",
+  "homepage_url": "https://chromewebstore.google.com/detail/library-lookup-for-amazon/pamchhengjpajoahfigloobiagiabjjc",
   "version": "0.6.2",
+  "minimum_chrome_version": "102",
   "options_ui": {
     "page": "options.html",
     "open_in_tab": true
@@ -19,7 +20,11 @@
   },
   "content_scripts": [
     {
-      "matches": [ "*://*.amazon.com/*" ],
+      "matches": [
+        "*://*.amazon.com/dp/*",
+        "*://*.amazon.com/*/dp/*",
+        "*://*.amazon.com/gp/product/*"
+      ],
       "js": [ "librarylookup.js" ]
     }
   ],

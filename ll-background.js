@@ -89,7 +89,19 @@ async function searchBibs(library, query, params) {
 
 function isAvailable(bib) {
 	var availability = bib.availability || {};
-	return availability.statusType === 'AVAILABLE' && availability.availableCopies > 0;
+	return availability.statusType === 'AVAILABLE' && availability.availableCopies > 0 &&
+		!availability.libraryUseOnly;
+}
+
+// On order only when no copies have arrived yet. A title can have copies
+// on order on top of ones already circulating (more copies of a popular
+// film); then it's checked out, not on order, if none are on the shelf.
+function isOnOrder(bib) {
+	var availability = bib.availability || {};
+	if (availability.statusType === 'ON_ORDER') {
+		return true;
+	}
+	return availability.onOrderCopies > 0 && availability.onOrderCopies >= (availability.totalCopies || 0);
 }
 
 // Builds the link text for a matched bib. On movie pages, noun names the
@@ -99,23 +111,128 @@ function labelFor(bib, library, noun) {
 	var availability = bib.availability || {};
 	var where = " at the "+library.name+" Library";
 	var subject = noun ? "The "+noun : null;
+	if (isOnOrder(bib)) {
+		return (subject ? subject+" is on order" : "On order")+where+". Check again soon!";
+	}
+	// Reference copies can't be borrowed or held, so neither "available"
+	// nor "place a hold" fits.
+	if (availability.libraryUseOnly) {
+		return (subject ? subject+" is for in-library use only" : "In-library use only")+where+".";
+	}
 	if (isAvailable(bib)) {
 		return (subject ? "Hey! "+subject+" is available" : "Hey! It's available")+where+"!";
-	}
-	if (availability.onOrderCopies > 0) {
-		return (subject ? subject+" is on order" : "On order")+where+". Check again soon!";
 	}
 	return (subject ? subject+" is checked out" : "Checked out")+where+". Place a hold to get it next!";
 }
 
-async function doLookup(isbn) {
+// Cached marker for "the library doesn't have it", so a title that isn't
+// in the catalog isn't searched for again on every visit until it expires.
+var NOT_FOUND = { notFound: true };
+
+function fromCache(cached) {
+	return cached.notFound ? null : cached;
+}
+
+/* ---- Other editions of a book ----
+   The ISBN search finds only the exact edition on the Amazon page. When the
+   library has a different one (the hardcover of a paperback, say), fall back
+   to the page's title and author, accepting print editions only. The author
+   check matters: SFPL has four different books called "The Ruins". */
+
+var NAME_SUFFIX_RE = /^(jr|sr|ii|iii|iv|phd|md)$/;
+
+// Lowercased, accent- and punctuation-free name words: "Smith, Scott" ->
+// ["smith", "scott"].
+function nameTokens(name) {
+	return String(name || '')
+		.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
+		.toLowerCase()
+		.split(/[^a-z0-9]+/)
+		.filter(function(t) { return t && !NAME_SUFFIX_RE.test(t); });
+}
+
+// Name words of a bib's authors, or of the main credit in its groupKey
+// ("ruins\uFFFDsmith_scott\uFFFDtext_eng") when it lists no authors.
+function bibAuthorTokens(bib) {
+	var info = bib.briefInfo || {};
+	var tokens = [];
+	(info.authors || []).forEach(function(a) {
+		tokens = tokens.concat(nameTokens(a));
+	});
+	if (!tokens.length) {
+		tokens = nameTokens((String(info.groupKey || '').split(GROUP_KEY_SEP)[1] || '').replace(/_/g, ' '));
+	}
+	return tokens;
+}
+
+// True if one of the page's authors is one of the bib's: same surname, and
+// same first name or initial when both have one.
+function authorMatches(bib, authors) {
+	var have = bibAuthorTokens(bib);
+	return authors.some(function(a) {
+		var t = nameTokens(a);
+		if (!t.length || have.indexOf(t[t.length - 1]) === -1) {
+			return false;
+		}
+		return t.length === 1 || have.indexOf(t[0]) !== -1;
+	});
+}
+
+// Regular print first, then large print; available copies first.
+function pickBestBook(bibs) {
+	function score(b) {
+		return ((b.briefInfo || {}).format === 'BK' ? 2 : 0) + (isAvailable(b) ? 1 : 0);
+	}
+	return bibs.slice().sort(function(a, b) { return score(b) - score(a); })[0];
+}
+
+// Another print edition of the book by title + author, or null. Tries each
+// candidate title in turn. Author filtering comes before title matching, so
+// same-titled books by others don't make filterTitleMatches see several
+// subtitles and drop the right one.
+async function findBookByTitle(library, titles, authors) {
+	if (!authors.length) {
+		return null;
+	}
+	for (var i = 0; i < titles.length; i++) {
+		var wanted = normalizeTitle(titles[i]);
+		if (!wanted) {
+			continue;
+		}
+		// The cleaned name: a suffix like "Jr." can keep the search from
+		// finding anything.
+		var bibs = await searchBibs(library, titleQuery(titles[i])+' '+nameTokens(authors[0]).join(' '), {
+			f_FORMAT: 'BK|LPRINT'
+		});
+		var hits = filterTitleMatches(bibs.filter(function(b) {
+			return authorMatches(b, authors);
+		}), wanted);
+		if (hits.length) {
+			return pickBestBook(hits);
+		}
+	}
+	return null;
+}
+
+function stringList(list) {
+	return (Array.isArray(list) ? list : []).filter(function(x) {
+		return typeof x === 'string' && x.trim();
+	});
+}
+
+// Lookup for book pages. request carries the ISBN, plus the page's titles
+// and authors for the other-edition fallback.
+async function doLookup(request) {
+	var isbn = request.isbn;
+	var titles = stringList(request.titles);
+	var authors = stringList(request.authors);
 	var library = await getSelectedLibrary();
 	var isbn13 = toISBN13(isbn);
 	var queryISBN = isbn13 || isbn;
 
 	var cached = await getCachedLookup(library.slug, queryISBN);
 	if (cached) {
-		return cached;
+		return fromCache(cached);
 	}
 
 	var data = {
@@ -135,12 +252,24 @@ async function doLookup(isbn) {
 			});
 		});
 
+		var otherEdition = false;
 		if (!bib) {
+			bib = await findBookByTitle(library, titles, authors);
+			otherEdition = !!bib;
+		}
+		if (!bib) {
+			await setCachedLookup(library.slug, queryISBN, NOT_FOUND);
 			return null;
 		}
 
-		data.hrefTitle = bib.briefInfo.title;
-		data.aLabel = labelFor(bib, library);
+		if (otherEdition) {
+			// The ISBN search would find nothing, so link to the record.
+			data.hrefTitle = bibFullTitle(bib)+' (a different edition from this one; matched by title and author)';
+			data.searchHref = llRecordURL(library, bib.id || bib.briefInfo.id);
+		} else {
+			data.hrefTitle = bib.briefInfo.title;
+		}
+		data.aLabel = labelFor(bib, library, bib.briefInfo.format === 'LPRINT' ? 'large-print edition' : null);
 
 		await setCachedLookup(library.slug, queryISBN, data);
 		return data;
@@ -193,7 +322,7 @@ function bibUPCs(bib) {
 // titled "Oppenheimer [documentary]" doesn't match "Oppenheimer".
 function normalizeTitle(title) {
 	return String(title || '')
-		.normalize('NFKD').replace(/[̀-ͯ]/g, '')
+		.normalize('NFKD').replace(/[\u0300-\u036f]/g, '')
 		.toLowerCase()
 		.replace(/&/g, ' and ')
 		.replace(/[^a-z0-9]+/g, ' ')
@@ -451,7 +580,7 @@ async function doDiscLookup(info) {
 		':dir:'+directors.slice().sort().join(',');
 	var cached = await getCachedLookup(library.slug, cacheId);
 	if (cached) {
-		return cached;
+		return fromCache(cached);
 	}
 
 	// Only the disc is searched for. A book that shares the movie's title
@@ -481,6 +610,10 @@ async function doDiscLookup(info) {
 		});
 
 	if (!links.length) {
+		// Only cache "not found" when both searches succeeded.
+		if (!discs.error) {
+			await setCachedLookup(library.slug, cacheId, NOT_FOUND);
+		}
 		return null;
 	}
 	var data = { links: links };
@@ -505,7 +638,7 @@ function respond(promise, sendResponse, what) {
 // Handles messages sent via chrome.runtime.sendMessage().
 chrome.runtime.onMessage.addListener(function(request, sender, sendResponse) {
 	if (request.action === 'doLookup') {
-		return respond(doLookup(request.isbn), sendResponse, 'lookup');
+		return respond(doLookup(request), sendResponse, 'lookup');
 	}
 	if (request.action === 'doDiscLookup') {
 		return respond(doDiscLookup(request), sendResponse, 'disc lookup');
