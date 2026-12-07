@@ -42,6 +42,15 @@ The list of supported libraries lives in `ll-libraries.js`, shared between the b
 
 Amazon occasionally changes its product page UI, which can break how this extension works. If you think you've spotted such an instance, let me know.
 
+### Running the tests
+The tests use Node's built-in test runner (Node 18 or later), with no packages to install:
+
+```
+node --test tests/
+```
+
+They load the extension's scripts with a fake `chrome` API and a fake Amazon page, and run lookups against SFPL catalog responses recorded in `tests/fixtures/sfpl.json`, so they don't touch the network. After adding or changing a lookup in `tests/scenarios.js`, re-record the responses with `node tests/record-fixtures.js` and review the diff: availability in the recording is frozen, so expected labels may need updating.
+
 ### Changelog
 
 **0.6.1** (2026-12-02)

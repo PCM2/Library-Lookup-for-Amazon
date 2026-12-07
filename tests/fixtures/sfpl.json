@@ -1,0 +1,1961 @@
+{
+	"recorded": "2026-12-07",
+	"library": "sfpl",
+	"responses": {
+		"https://gateway.bibliocommons.com/v2/libraries/sfpl/bibs/search?searchType=keyword&f_FORMAT=BK%7CLPRINT&query=The%20Ruins%20%20A%20Novel%20scott%20smith": {
+			"entities": {
+				"bibs": {
+					"S93C2023798": {
+						"id": "S93C2023798",
+						"briefInfo": {
+							"id": "S93C2023798",
+							"metadataId": "S93C2023798",
+							"title": "The Ruins",
+							"subtitle": "A Novel",
+							"format": "LPRINT",
+							"authors": [
+								"Smith, Scott"
+							],
+							"groupKey": "ruins�smith_scott�text_eng",
+							"isbns": [
+								"9780739326923",
+								"0739326929"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9780739326923/SC.GIF&client=sfpl&type=xw12&oclc=974656657",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9780739326923/MC.GIF&client=sfpl&type=xw12&oclc=974656657",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9780739326923/LC.JPG&client=sfpl&type=xw12&oclc=974656657"
+							},
+							"publicationDate": "2006"
+						},
+						"availability": {
+							"statusType": "UNAVAILABLE",
+							"availableCopies": 0,
+							"totalCopies": 1,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C2015645": {
+						"id": "S93C2015645",
+						"briefInfo": {
+							"id": "S93C2015645",
+							"metadataId": "S93C2015645",
+							"title": "The Ruins",
+							"subtitle": "A Novel",
+							"format": "BK",
+							"authors": [
+								"Smith, Scott"
+							],
+							"groupKey": "ruins�smith_scott�text_eng",
+							"isbns": [
+								"9781400043873",
+								"1400043875"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781400043873/SC.GIF&client=sfpl&type=xw12&oclc=62878416",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781400043873/MC.GIF&client=sfpl&type=xw12&oclc=62878416",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781400043873/LC.JPG&client=sfpl&type=xw12&oclc=62878416"
+							},
+							"publicationDate": "2006"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 2,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					}
+				}
+			}
+		},
+		"https://gateway.bibliocommons.com/v2/libraries/sfpl/bibs/search?searchType=keyword&f_FORMAT=BK%7CLPRINT&query=The%20Ruins%20john%20smith": {
+			"entities": {
+				"bibs": {
+					"S93C3885990": {
+						"id": "S93C3885990",
+						"briefInfo": {
+							"id": "S93C3885990",
+							"metadataId": "S93C3885990",
+							"title": "Black Beauty",
+							"subtitle": "",
+							"format": "BK",
+							"authors": [
+								"Sewell, Anna"
+							],
+							"groupKey": "black_beauty�sewell_anna�text_eng",
+							"isbns": [
+								"9781536211245",
+								"1536211249"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781536211245/SC.GIF&client=sfpl&type=xw12&oclc=",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781536211245/MC.GIF&client=sfpl&type=xw12&oclc=",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781536211245/LC.JPG&client=sfpl&type=xw12&oclc="
+							},
+							"publicationDate": "2019"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 4,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3661888": {
+						"id": "S93C3661888",
+						"briefInfo": {
+							"id": "S93C3661888",
+							"metadataId": "S93C3661888",
+							"title": "Is It Still Good to Ya?",
+							"subtitle": "Fifty Years of Rock Criticism, 1967-2017",
+							"format": "BK",
+							"authors": [
+								"Christgau, Robert"
+							],
+							"groupKey": "is_it_still_good_to_ya_50_years_of_rock_criticism_1967_2017�christgau_robert�text_eng",
+							"isbns": [
+								"9781478000082",
+								"1478000082",
+								"9781478000228",
+								"1478000228"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781478000082/SC.GIF&client=sfpl&type=xw12&oclc=.b36618883",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781478000082/MC.GIF&client=sfpl&type=xw12&oclc=.b36618883",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781478000082/LC.JPG&client=sfpl&type=xw12&oclc=.b36618883"
+							},
+							"publicationDate": "2018"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 2,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C2330639": {
+						"id": "S93C2330639",
+						"briefInfo": {
+							"id": "S93C2330639",
+							"metadataId": "S93C2330639",
+							"title": "The Art of the Sonnet",
+							"subtitle": "",
+							"format": "BK",
+							"authors": [
+								"Burt, Stephanie"
+							],
+							"groupKey": "art_of_the_sonnet�burt_stephanie�text_eng",
+							"isbns": [
+								"9780674048140",
+								"0674048148",
+								"9780674061804"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9780674048140/SC.GIF&client=sfpl&type=xw12&oclc=456169887",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9780674048140/MC.GIF&client=sfpl&type=xw12&oclc=456169887",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9780674048140/LC.JPG&client=sfpl&type=xw12&oclc=456169887"
+							},
+							"publicationDate": "2010"
+						},
+						"availability": {
+							"statusType": "UNAVAILABLE",
+							"availableCopies": 0,
+							"totalCopies": 1,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3287367": {
+						"id": "S93C3287367",
+						"briefInfo": {
+							"id": "S93C3287367",
+							"metadataId": "S93C3287367",
+							"title": "Heaven Was Detroit",
+							"subtitle": "From Jazz to Hip-hop and Beyond",
+							"format": "BK",
+							"authors": [],
+							"groupKey": "heaven_was_detroit_from_jazz_to_hip_hop_and_beyond�m_l_liebler�text_eng",
+							"isbns": [
+								"9780814341223",
+								"0814341225"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9780814341223/SC.GIF&client=sfpl&type=xw12&oclc=936009905",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9780814341223/MC.GIF&client=sfpl&type=xw12&oclc=936009905",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9780814341223/LC.JPG&client=sfpl&type=xw12&oclc=936009905"
+							},
+							"publicationDate": "2016"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 2,
+							"totalCopies": 2,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3454346": {
+						"id": "S93C3454346",
+						"briefInfo": {
+							"id": "S93C3454346",
+							"metadataId": "S93C3454346",
+							"title": "The Best American Poetry 2017",
+							"subtitle": "",
+							"format": "BK",
+							"authors": [],
+							"groupKey": "best_american_poetry_2017�natasha_trethewey�text_eng",
+							"isbns": [
+								"9781501127755",
+								"1501127756",
+								"9781501127632",
+								"1501127632"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781501127755/SC.GIF&client=sfpl&type=xw12&oclc=962016083",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781501127755/MC.GIF&client=sfpl&type=xw12&oclc=962016083",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781501127755/LC.JPG&client=sfpl&type=xw12&oclc=962016083"
+							},
+							"publicationDate": "2017"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 2,
+							"totalCopies": 2,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C6878252": {
+						"id": "S93C6878252",
+						"briefInfo": {
+							"id": "S93C6878252",
+							"metadataId": "S93C6878252",
+							"title": "George Cukor's People",
+							"subtitle": "Acting for A Master Director",
+							"format": "BK",
+							"authors": [
+								"McBride, Joseph"
+							],
+							"groupKey": "george_cukors_people_acting_for_a_master_director�mcbride_joseph�text_eng",
+							"isbns": [
+								"9780231210829",
+								"0231210825"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9780231210829/SC.GIF&client=sfpl&type=xw12&oclc=1437536970",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9780231210829/MC.GIF&client=sfpl&type=xw12&oclc=1437536970",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9780231210829/LC.JPG&client=sfpl&type=xw12&oclc=1437536970"
+							},
+							"publicationDate": "2025"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 1,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C6077484": {
+						"id": "S93C6077484",
+						"briefInfo": {
+							"id": "S93C6077484",
+							"metadataId": "S93C6077484",
+							"title": "The Norton Anthology of World Literature",
+							"subtitle": "Volume F",
+							"format": "BK",
+							"authors": [],
+							"groupKey": "norton_anthology_of_world_literature_volume_f�martin_puchner�text_eng",
+							"isbns": [
+								"9780393602869",
+								"0393602869"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9780393602869/SC.GIF&client=sfpl&type=xw12&oclc=1057475133",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9780393602869/MC.GIF&client=sfpl&type=xw12&oclc=1057475133",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9780393602869/LC.JPG&client=sfpl&type=xw12&oclc=1057475133"
+							},
+							"publicationDate": "2018"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 1,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3267203": {
+						"id": "S93C3267203",
+						"briefInfo": {
+							"id": "S93C3267203",
+							"metadataId": "S93C3267203",
+							"title": "Outlaw Bible of American Art",
+							"subtitle": "",
+							"format": "BK",
+							"authors": [],
+							"groupKey": "outlaw_bible_of_american_art�alan_kaufman�text_eng",
+							"isbns": [
+								"9780867198218",
+								"0867198214"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9780867198218/SC.GIF&client=sfpl&type=xw12&oclc=953575162",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9780867198218/MC.GIF&client=sfpl&type=xw12&oclc=953575162",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9780867198218/LC.JPG&client=sfpl&type=xw12&oclc=953575162"
+							},
+							"publicationDate": "2016"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 2,
+							"totalCopies": 2,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C1738697": {
+						"id": "S93C1738697",
+						"briefInfo": {
+							"id": "S93C1738697",
+							"metadataId": "S93C1738697",
+							"title": "Rock and Roll Is Here to Stay",
+							"subtitle": "An Anthology",
+							"format": "BK",
+							"authors": [],
+							"groupKey": "rock_and_roll_is_here_to_stay_an_anthology�william_mckeen�text_eng",
+							"isbns": [
+								"9780393047004",
+								"0393047008"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9780393047004/SC.GIF&client=sfpl&type=xw12&oclc=41320202",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9780393047004/MC.GIF&client=sfpl&type=xw12&oclc=41320202",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9780393047004/LC.JPG&client=sfpl&type=xw12&oclc=41320202"
+							},
+							"publicationDate": "2000"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 1,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					}
+				}
+			}
+		},
+		"https://gateway.bibliocommons.com/v2/libraries/sfpl/bibs/search?searchType=keyword&f_FORMAT=BK%7CLPRINT&query=The%20Ruins%20scott%20smith": {
+			"entities": {
+				"bibs": {
+					"S93C2023798": {
+						"id": "S93C2023798",
+						"briefInfo": {
+							"id": "S93C2023798",
+							"metadataId": "S93C2023798",
+							"title": "The Ruins",
+							"subtitle": "A Novel",
+							"format": "LPRINT",
+							"authors": [
+								"Smith, Scott"
+							],
+							"groupKey": "ruins�smith_scott�text_eng",
+							"isbns": [
+								"9780739326923",
+								"0739326929"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9780739326923/SC.GIF&client=sfpl&type=xw12&oclc=974656657",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9780739326923/MC.GIF&client=sfpl&type=xw12&oclc=974656657",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9780739326923/LC.JPG&client=sfpl&type=xw12&oclc=974656657"
+							},
+							"publicationDate": "2006"
+						},
+						"availability": {
+							"statusType": "UNAVAILABLE",
+							"availableCopies": 0,
+							"totalCopies": 1,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C2015645": {
+						"id": "S93C2015645",
+						"briefInfo": {
+							"id": "S93C2015645",
+							"metadataId": "S93C2015645",
+							"title": "The Ruins",
+							"subtitle": "A Novel",
+							"format": "BK",
+							"authors": [
+								"Smith, Scott"
+							],
+							"groupKey": "ruins�smith_scott�text_eng",
+							"isbns": [
+								"9781400043873",
+								"1400043875"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781400043873/SC.GIF&client=sfpl&type=xw12&oclc=62878416",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781400043873/MC.GIF&client=sfpl&type=xw12&oclc=62878416",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781400043873/LC.JPG&client=sfpl&type=xw12&oclc=62878416"
+							},
+							"publicationDate": "2006"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 2,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3287367": {
+						"id": "S93C3287367",
+						"briefInfo": {
+							"id": "S93C3287367",
+							"metadataId": "S93C3287367",
+							"title": "Heaven Was Detroit",
+							"subtitle": "From Jazz to Hip-hop and Beyond",
+							"format": "BK",
+							"authors": [],
+							"groupKey": "heaven_was_detroit_from_jazz_to_hip_hop_and_beyond�m_l_liebler�text_eng",
+							"isbns": [
+								"9780814341223",
+								"0814341225"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9780814341223/SC.GIF&client=sfpl&type=xw12&oclc=936009905",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9780814341223/MC.GIF&client=sfpl&type=xw12&oclc=936009905",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9780814341223/LC.JPG&client=sfpl&type=xw12&oclc=936009905"
+							},
+							"publicationDate": "2016"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 2,
+							"totalCopies": 2,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					}
+				}
+			}
+		},
+		"https://gateway.bibliocommons.com/v2/libraries/sfpl/bibs/search?searchType=keyword&f_FORMAT=BK%7CLPRINT&query=Zzqx%20Nonexistent%20Book%20nobody%20atall": {
+			"entities": {
+				"bibs": {}
+			}
+		},
+		"https://gateway.bibliocommons.com/v2/libraries/sfpl/bibs/search?searchType=keyword&query=025192046865": {
+			"entities": {
+				"bibs": {
+					"S93C3445881": {
+						"id": "S93C3445881",
+						"briefInfo": {
+							"id": "S93C3445881",
+							"metadataId": "S93C3445881",
+							"title": "Dune",
+							"subtitle": "",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "dune�david_lynch�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=&upc=025192046865",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=&upc=025192046865",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=&upc=025192046865"
+							},
+							"publicationDate": "2010"
+						},
+						"availability": {
+							"statusType": "UNAVAILABLE",
+							"availableCopies": 0,
+							"totalCopies": 6,
+							"onOrderCopies": 0,
+							"heldCopies": 1,
+							"libraryUseOnly": false
+						}
+					}
+				}
+			}
+		},
+		"https://gateway.bibliocommons.com/v2/libraries/sfpl/bibs/search?searchType=keyword&query=9780000000002": {
+			"entities": {
+				"bibs": {}
+			}
+		},
+		"https://gateway.bibliocommons.com/v2/libraries/sfpl/bibs/search?searchType=keyword&query=9780307390271": {
+			"entities": {
+				"bibs": {}
+			}
+		},
+		"https://gateway.bibliocommons.com/v2/libraries/sfpl/bibs/search?searchType=keyword&query=9780590353403": {
+			"entities": {
+				"bibs": {
+					"S93C1641290": {
+						"id": "S93C1641290",
+						"briefInfo": {
+							"id": "S93C1641290",
+							"metadataId": "S93C1641290",
+							"title": "Harry Potter and the Sorcerer's Stone",
+							"subtitle": "",
+							"format": "BK",
+							"authors": [
+								"Rowling, J. K."
+							],
+							"groupKey": "harry_potter_and_the_sorcerers_stone�rowling_j_k�text_eng",
+							"isbns": [
+								"9780439362139",
+								"043936213X",
+								"9780590353403",
+								"0590353403",
+								"9780590353427",
+								"059035342X"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9780439362139/SC.GIF&client=sfpl&type=xw12&oclc=37975719",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9780439362139/MC.GIF&client=sfpl&type=xw12&oclc=37975719",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9780439362139/LC.JPG&client=sfpl&type=xw12&oclc=37975719"
+							},
+							"publicationDate": "1998"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 7,
+							"totalCopies": 158,
+							"onOrderCopies": 55,
+							"heldCopies": 2,
+							"libraryUseOnly": false
+						}
+					}
+				}
+			}
+		},
+		"https://gateway.bibliocommons.com/v2/libraries/sfpl/bibs/search?searchType=title&f_FORMAT=DVD%7CBLURAY&query=Dune": {
+			"entities": {
+				"bibs": {
+					"S93C5109299": {
+						"id": "S93C5109299",
+						"briefInfo": {
+							"id": "S93C5109299",
+							"metadataId": "S93C5109299",
+							"title": "Dune",
+							"subtitle": "",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "dune�denis_villeneuve�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1286630521&upc=",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1286630521&upc=",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1286630521&upc="
+							},
+							"publicationDate": "2022"
+						},
+						"availability": {
+							"statusType": "UNAVAILABLE",
+							"availableCopies": 0,
+							"totalCopies": 28,
+							"onOrderCopies": 15,
+							"heldCopies": 6,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C5110312": {
+						"id": "S93C5110312",
+						"briefInfo": {
+							"id": "S93C5110312",
+							"metadataId": "S93C5110312",
+							"title": "Dune",
+							"subtitle": "",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "dune�denis_villeneuve�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1286081843&upc=",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1286081843&upc=",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1286081843&upc="
+							},
+							"publicationDate": "2022"
+						},
+						"availability": {
+							"statusType": "UNAVAILABLE",
+							"availableCopies": 0,
+							"totalCopies": 11,
+							"onOrderCopies": 0,
+							"heldCopies": 4,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C2354711": {
+						"id": "S93C2354711",
+						"briefInfo": {
+							"id": "S93C2354711",
+							"metadataId": "S93C2354711",
+							"title": "Dune",
+							"subtitle": "",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "dune�david_lynch�video",
+							"isbns": [
+								"9780783226064",
+								"0783226063"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9780783226064/SC.GIF&client=sfpl&type=xw12&oclc=40072829&upc=025192018428",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9780783226064/MC.GIF&client=sfpl&type=xw12&oclc=40072829&upc=025192018428",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9780783226064/LC.JPG&client=sfpl&type=xw12&oclc=40072829&upc=025192018428"
+							},
+							"publicationDate": "1998"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 10,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3445881": {
+						"id": "S93C3445881",
+						"briefInfo": {
+							"id": "S93C3445881",
+							"metadataId": "S93C3445881",
+							"title": "Dune",
+							"subtitle": "",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "dune�david_lynch�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=&upc=025192046865",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=&upc=025192046865",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=&upc=025192046865"
+							},
+							"publicationDate": "2010"
+						},
+						"availability": {
+							"statusType": "UNAVAILABLE",
+							"availableCopies": 0,
+							"totalCopies": 6,
+							"onOrderCopies": 0,
+							"heldCopies": 1,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C6878746": {
+						"id": "S93C6878746",
+						"briefInfo": {
+							"id": "S93C6878746",
+							"metadataId": "S93C6878746",
+							"title": "Dune",
+							"subtitle": "Prophecy. The Complete First Season",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "dune_prophecy_the_complete_first_season�home_box_office�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1509781021&upc=883929834303",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1509781021&upc=883929834303",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1509781021&upc=883929834303"
+							},
+							"publicationDate": "2025"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 11,
+							"totalCopies": 17,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C6878684": {
+						"id": "S93C6878684",
+						"briefInfo": {
+							"id": "S93C6878684",
+							"metadataId": "S93C6878684",
+							"title": "Dune",
+							"subtitle": "Prophecy. The Complete First Season",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "dune_prophecy_the_complete_first_season�home_box_office�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1509780865&upc=883929834143",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1509780865&upc=883929834143",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1509780865&upc=883929834143"
+							},
+							"publicationDate": "2025"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 8,
+							"totalCopies": 15,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C6267490": {
+						"id": "S93C6267490",
+						"briefInfo": {
+							"id": "S93C6267490",
+							"metadataId": "S93C6267490",
+							"title": "Dune, Part Two",
+							"subtitle": "",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "dune_part_2�denis_villenuve�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1427206843&upc=883929802371",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1427206843&upc=883929802371",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1427206843&upc=883929802371"
+							},
+							"publicationDate": "2024"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 5,
+							"totalCopies": 34,
+							"onOrderCopies": 0,
+							"heldCopies": 1,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C6267467": {
+						"id": "S93C6267467",
+						"briefInfo": {
+							"id": "S93C6267467",
+							"metadataId": "S93C6267467",
+							"title": "Dune, Part Two",
+							"subtitle": "",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "dune_part_2�denis_villenuve�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1427207831&upc=883929802395",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1427207831&upc=883929802395",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1427207831&upc=883929802395"
+							},
+							"publicationDate": "2024"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 7,
+							"totalCopies": 37,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C2950977": {
+						"id": "S93C2950977",
+						"briefInfo": {
+							"id": "S93C2950977",
+							"metadataId": "S93C2950977",
+							"title": "Jodorowsky's Dune",
+							"subtitle": "",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "jodorowskys_dune�frank_pavich�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=.b29509774&upc=043396442221",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=.b29509774&upc=043396442221",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=.b29509774&upc=043396442221"
+							},
+							"publicationDate": "2014"
+						},
+						"availability": {
+							"statusType": "UNAVAILABLE",
+							"availableCopies": 0,
+							"totalCopies": 4,
+							"onOrderCopies": 0,
+							"heldCopies": 1,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C2959501": {
+						"id": "S93C2959501",
+						"briefInfo": {
+							"id": "S93C2959501",
+							"metadataId": "S93C2959501",
+							"title": "Jodorowsky's Dune",
+							"subtitle": "",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "jodorowskys_dune�frank_pavich�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=.b29595010&upc=043396442221",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=.b29595010&upc=043396442221",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=.b29595010&upc=043396442221"
+							},
+							"publicationDate": "2014"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 2,
+							"totalCopies": 6,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3920741": {
+						"id": "S93C3920741",
+						"briefInfo": {
+							"id": "S93C3920741",
+							"metadataId": "S93C3920741",
+							"title": "The Sand Dune",
+							"subtitle": "",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "sand_dune�brandon_bender�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1130595793&upc=812034038597",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1130595793&upc=812034038597",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1130595793&upc=812034038597"
+							},
+							"publicationDate": "2020"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 1,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3276448": {
+						"id": "S93C3276448",
+						"briefInfo": {
+							"id": "S93C3276448",
+							"metadataId": "S93C3276448",
+							"title": "Woman in the dunes",
+							"subtitle": null,
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "woman_in_the_dunes�teshigahara_hiroshi�video",
+							"isbns": [
+								"9781681431963",
+								"1681431963"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781681431963/SC.GIF&client=sfpl&type=xw12&oclc=957286026&upc=715515184915",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781681431963/MC.GIF&client=sfpl&type=xw12&oclc=957286026&upc=715515184915",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781681431963/LC.JPG&client=sfpl&type=xw12&oclc=957286026&upc=715515184915"
+							},
+							"publicationDate": "2016"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 5,
+							"totalCopies": 11,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3267995": {
+						"id": "S93C3267995",
+						"briefInfo": {
+							"id": "S93C3267995",
+							"metadataId": "S93C3267995",
+							"title": "Woman in the dunes",
+							"subtitle": null,
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "woman_in_the_dunes�teshigahara_hiroshi�video",
+							"isbns": [
+								"9781681431970",
+								"1681431971"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781681431970/SC.GIF&client=sfpl&type=xw12&oclc=&upc=715515185011",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781681431970/MC.GIF&client=sfpl&type=xw12&oclc=&upc=715515185011",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781681431970/LC.JPG&client=sfpl&type=xw12&oclc=&upc=715515185011"
+							},
+							"publicationDate": "2016"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 5,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C2939616": {
+						"id": "S93C2939616",
+						"briefInfo": {
+							"id": "S93C2939616",
+							"metadataId": "S93C2939616",
+							"title": "The sorrow and the pity: chronicle of a French city under the occupation",
+							"subtitle": "Le chagrin et la pitié : chronique d'une ville française sous l'occupation",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "sorrow_and_the_pity_chronicle_of_a_french_city_under_the_occupatio_le_chagrin_et_la_pitie_chroni�marcel_ophuls�video",
+							"isbns": [
+								"9781933920283",
+								"1933920289"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781933920283/SC.GIF&client=sfpl&type=xw12&oclc=778332041&upc=784148007441",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781933920283/MC.GIF&client=sfpl&type=xw12&oclc=778332041&upc=784148007441",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781933920283/LC.JPG&client=sfpl&type=xw12&oclc=778332041&upc=784148007441"
+							},
+							"publicationDate": "2026"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 4,
+							"totalCopies": 9,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3854776": {
+						"id": "S93C3854776",
+						"briefInfo": {
+							"id": "S93C3854776",
+							"metadataId": "S93C3854776",
+							"title": "Wonders of the National Parks",
+							"subtitle": "A Geology of North America",
+							"format": "DVD",
+							"authors": [
+								"Cochran, Ford"
+							],
+							"groupKey": "wonders_of_the_national_parks_a_geology_of_north_america�cochran_ford�video",
+							"isbns": [
+								"9781629972152",
+								"1629972150"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781629972152/SC.GIF&client=sfpl&type=xw12&oclc=928646718&upc=",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781629972152/MC.GIF&client=sfpl&type=xw12&oclc=928646718&upc=",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781629972152/LC.JPG&client=sfpl&type=xw12&oclc=928646718&upc="
+							},
+							"publicationDate": "2015"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 2,
+							"totalCopies": 4,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3925558": {
+						"id": "S93C3925558",
+						"briefInfo": {
+							"id": "S93C3925558",
+							"metadataId": "S93C3925558",
+							"title": "The Ant and the Aardvark",
+							"subtitle": "",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "ant_and_the_aardvark�friz_freleng_gerry_chiniquy_art_davis�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=947110207&upc=738329185121",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=947110207&upc=738329185121",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=947110207&upc=738329185121"
+							},
+							"publicationDate": "2016"
+						},
+						"availability": {
+							"statusType": "UNAVAILABLE",
+							"availableCopies": 0,
+							"totalCopies": 1,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					}
+				}
+			}
+		},
+		"https://gateway.bibliocommons.com/v2/libraries/sfpl/bibs/search?searchType=title&f_FORMAT=DVD%7CBLURAY&query=Oppenheimer": {
+			"entities": {
+				"bibs": {
+					"S93C5901920": {
+						"id": "S93C5901920",
+						"briefInfo": {
+							"id": "S93C5901920",
+							"metadataId": "S93C5901920",
+							"title": "Oppenheimer",
+							"subtitle": "",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "oppenheimer�christopher_nolan�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=&upc=191329253045",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=&upc=191329253045",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=&upc=191329253045"
+							},
+							"publicationDate": "2023"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 15,
+							"totalCopies": 43,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C6079380": {
+						"id": "S93C6079380",
+						"briefInfo": {
+							"id": "S93C6079380",
+							"metadataId": "S93C6079380",
+							"title": "Oppenheimer",
+							"subtitle": "",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "oppenheimer�christopher_nolan�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1404460838&upc=191329253113",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1404460838&upc=191329253113",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1404460838&upc=191329253113"
+							},
+							"publicationDate": "2023"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 23,
+							"totalCopies": 41,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C5868028": {
+						"id": "S93C5868028",
+						"briefInfo": {
+							"id": "S93C5868028",
+							"metadataId": "S93C5868028",
+							"title": "Oppenheimer [documentary]",
+							"subtitle": "",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "oppenheimer�mitch_carterfield�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1385364441&upc=810037892420",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1385364441&upc=810037892420",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1385364441&upc=810037892420"
+							},
+							"publicationDate": "2023"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 6,
+							"totalCopies": 8,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3592915": {
+						"id": "S93C3592915",
+						"briefInfo": {
+							"id": "S93C3592915",
+							"metadataId": "S93C3592915",
+							"title": "The Trials of J. Robert Oppenheimer",
+							"subtitle": "",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "trials_of_j_robert_oppenheimer�david_grubin�video",
+							"isbns": [
+								"9780793670376",
+								"0793670373"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9780793670376/SC.GIF&client=sfpl&type=xw12&oclc=301989759&upc=841887010382",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9780793670376/MC.GIF&client=sfpl&type=xw12&oclc=301989759&upc=841887010382",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9780793670376/LC.JPG&client=sfpl&type=xw12&oclc=301989759&upc=841887010382"
+							},
+							"publicationDate": "2009"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 2,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C6139132": {
+						"id": "S93C6139132",
+						"briefInfo": {
+							"id": "S93C6139132",
+							"metadataId": "S93C6139132",
+							"title": "The Day After Trinity",
+							"subtitle": "J. Robert Oppenheimer & the Atomic Bomb",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "day_after_trinity_j_robert_oppenheimer_and_the_atomic_bomb�jon_else�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1408769368&upc=198168962534",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1408769368&upc=198168962534",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1408769368&upc=198168962534"
+							},
+							"publicationDate": "2023"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 4,
+							"totalCopies": 4,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C2971299": {
+						"id": "S93C2971299",
+						"briefInfo": {
+							"id": "S93C2971299",
+							"metadataId": "S93C2971299",
+							"title": "The Thin Blue Line",
+							"subtitle": "",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "thin_blue_line�errol_morris�video",
+							"isbns": [
+								"9781604659702",
+								"160465970X"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781604659702/SC.GIF&client=sfpl&type=xw12&oclc=904729539&upc=715515141918",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781604659702/MC.GIF&client=sfpl&type=xw12&oclc=904729539&upc=715515141918",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781604659702/LC.JPG&client=sfpl&type=xw12&oclc=904729539&upc=715515141918"
+							},
+							"publicationDate": "2015"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 10,
+							"totalCopies": 13,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C7219833": {
+						"id": "S93C7219833",
+						"briefInfo": {
+							"id": "S93C7219833",
+							"metadataId": "S93C7219833",
+							"title": "The Thin Blue Line",
+							"subtitle": "",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "thin_blue_line�errol_morris�video",
+							"isbns": [
+								"9781604659719",
+								"1604659718"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781604659719/SC.GIF&client=sfpl&type=xw12&oclc=903552930&upc=715515142014",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781604659719/MC.GIF&client=sfpl&type=xw12&oclc=903552930&upc=715515142014",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781604659719/LC.JPG&client=sfpl&type=xw12&oclc=903552930&upc=715515142014"
+							},
+							"publicationDate": "2015"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 4,
+							"totalCopies": 5,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C2211772": {
+						"id": "S93C2211772",
+						"briefInfo": {
+							"id": "S93C2211772",
+							"metadataId": "S93C2211772",
+							"title": "Wonders Are Many",
+							"subtitle": "The Making of Doctor Atomic",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "wonders_are_many_the_making_of_doctor_atomic�jon_else�video",
+							"isbns": [
+								"9781422929087",
+								"1422929086"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781422929087/SC.GIF&client=sfpl&type=xw12&oclc=262785477&upc=767685146170",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781422929087/MC.GIF&client=sfpl&type=xw12&oclc=262785477&upc=767685146170",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781422929087/LC.JPG&client=sfpl&type=xw12&oclc=262785477&upc=767685146170"
+							},
+							"publicationDate": "2008"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 3,
+							"totalCopies": 3,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					}
+				}
+			}
+		},
+		"https://gateway.bibliocommons.com/v2/libraries/sfpl/bibs/search?searchType=title&f_FORMAT=DVD%7CBLURAY&query=The%20Godfather": {
+			"entities": {
+				"bibs": {
+					"S93C5240537": {
+						"id": "S93C5240537",
+						"briefInfo": {
+							"id": "S93C5240537",
+							"metadataId": "S93C5240537",
+							"title": "The Godfather",
+							"subtitle": "",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "godfather�francis_ford_coppola�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1294536341&upc=191329216040",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1294536341&upc=191329216040",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1294536341&upc=191329216040"
+							},
+							"publicationDate": "2022"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 2,
+							"totalCopies": 13,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C6816275": {
+						"id": "S93C6816275",
+						"briefInfo": {
+							"id": "S93C6816275",
+							"metadataId": "S93C6816275",
+							"title": "The Godfather",
+							"subtitle": "The Coppola Restoration",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "godfather_the_coppola_restoration�francis_ford_coppola�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=987303007&upc=032429272195",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=987303007&upc=032429272195",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=987303007&upc=032429272195"
+							},
+							"publicationDate": "2017"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 5,
+							"totalCopies": 15,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3864192": {
+						"id": "S93C3864192",
+						"briefInfo": {
+							"id": "S93C3864192",
+							"metadataId": "S93C3864192",
+							"title": "The Godfather",
+							"subtitle": "Part III",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "godfather_part_iii�paramount_pictures�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=979996912&upc=032429272249",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=979996912&upc=032429272249",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=979996912&upc=032429272249"
+							},
+							"publicationDate": null
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 3,
+							"totalCopies": 7,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C5240539": {
+						"id": "S93C5240539",
+						"briefInfo": {
+							"id": "S93C5240539",
+							"metadataId": "S93C5240539",
+							"title": "The Godfather",
+							"subtitle": "Part III",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "godfather_part_iii�francis_ford_coppola�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=987458867&upc=032429272270",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=987458867&upc=032429272270",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=987458867&upc=032429272270"
+							},
+							"publicationDate": "2017"
+						},
+						"availability": {
+							"statusType": "UNAVAILABLE",
+							"availableCopies": 0,
+							"totalCopies": 2,
+							"onOrderCopies": 0,
+							"heldCopies": 1,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C5240538": {
+						"id": "S93C5240538",
+						"briefInfo": {
+							"id": "S93C5240538",
+							"metadataId": "S93C5240538",
+							"title": "The Godfather, Part II",
+							"subtitle": "",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "godfather_part_ii�francis_ford_coppola�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1102814106&upc=191329216064",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1102814106&upc=191329216064",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1102814106&upc=191329216064"
+							},
+							"publicationDate": "2019"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 10,
+							"totalCopies": 27,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3687347": {
+						"id": "S93C3687347",
+						"briefInfo": {
+							"id": "S93C3687347",
+							"metadataId": "S93C3687347",
+							"title": "The Godfather, Part II",
+							"subtitle": "",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "godfather_part_ii�francis_ford_coppola�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=&upc=032429272164",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=&upc=032429272164",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=&upc=032429272164"
+							},
+							"publicationDate": "2017"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 3,
+							"totalCopies": 10,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3554325": {
+						"id": "S93C3554325",
+						"briefInfo": {
+							"id": "S93C3554325",
+							"metadataId": "S93C3554325",
+							"title": "Mario Puzo's The Godfather",
+							"subtitle": "",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "mario_puzos_the_godfather�francis_ford_coppola�video",
+							"isbns": [
+								"9781415740491",
+								"1415740496",
+								"9781415736593",
+								"1415736596",
+								"9786312274773",
+								"6312274772"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781415740491/SC.GIF&client=sfpl&type=xw12&oclc=247557804&upc=097361329147",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781415740491/MC.GIF&client=sfpl&type=xw12&oclc=247557804&upc=097361329147",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781415740491/LC.JPG&client=sfpl&type=xw12&oclc=247557804&upc=097361329147"
+							},
+							"publicationDate": "2008"
+						},
+						"availability": {
+							"statusType": "UNAVAILABLE",
+							"availableCopies": 0,
+							"totalCopies": 9,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C6076591": {
+						"id": "S93C6076591",
+						"briefInfo": {
+							"id": "S93C6076591",
+							"metadataId": "S93C6076591",
+							"title": "The Godfather, Coda",
+							"subtitle": "The Death of Michael Corleone",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "godfather_coda_the_death_of_michael_corleone�francis_ford_coppola�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1300807855&upc=810072549594",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1300807855&upc=810072549594",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1300807855&upc=810072549594"
+							},
+							"publicationDate": "2022"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 5,
+							"totalCopies": 9,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C4571969": {
+						"id": "S93C4571969",
+						"briefInfo": {
+							"id": "S93C4571969",
+							"metadataId": "S93C4571969",
+							"title": "The Godfather Coda",
+							"subtitle": "The Death of Michael Corleone",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "godfather_coda_the_death_of_michael_corleone�francis_ford_coppola�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1227876043&upc=032429350121",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1227876043&upc=032429350121",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1227876043&upc=032429350121"
+							},
+							"publicationDate": "2020"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 7,
+							"totalCopies": 11,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C5666743": {
+						"id": "S93C5666743",
+						"briefInfo": {
+							"id": "S93C5666743",
+							"metadataId": "S93C5666743",
+							"title": "The Black Godfather",
+							"subtitle": "",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "black_godfather�john_evans�video",
+							"isbns": [
+								"9781578299317",
+								"1578299314"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781578299317/SC.GIF&client=sfpl&type=xw12&oclc=55022313&upc=000799107829",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781578299317/MC.GIF&client=sfpl&type=xw12&oclc=55022313&upc=000799107829",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781578299317/LC.JPG&client=sfpl&type=xw12&oclc=55022313&upc=000799107829"
+							},
+							"publicationDate": "2004"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 2,
+							"totalCopies": 3,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3842877": {
+						"id": "S93C3842877",
+						"briefInfo": {
+							"id": "S93C3842877",
+							"metadataId": "S93C3842877",
+							"title": "Qi ji",
+							"subtitle": "The Canton Godfather",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "qi_ji_the_canton_godfather�cheng_long�video",
+							"isbns": [
+								"9787733709103",
+								"9787799709109",
+								"7799709103"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9787733709103/SC.GIF&client=sfpl&type=xw12&oclc=1105146726&upc=",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9787733709103/MC.GIF&client=sfpl&type=xw12&oclc=1105146726&upc=",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9787733709103/LC.JPG&client=sfpl&type=xw12&oclc=1105146726&upc="
+							},
+							"publicationDate": "2002"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 4,
+							"totalCopies": 6,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C5831623": {
+						"id": "S93C5831623",
+						"briefInfo": {
+							"id": "S93C5831623",
+							"metadataId": "S93C5831623",
+							"title": "The new godfathers",
+							"subtitle": null,
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "new_godfathers�alfonso_brescia�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1373598048&upc=738329262310",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1373598048&upc=738329262310",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1373598048&upc=738329262310"
+							},
+							"publicationDate": "2023"
+						},
+						"availability": {
+							"statusType": "UNAVAILABLE",
+							"availableCopies": 0,
+							"totalCopies": 1,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C5370878": {
+						"id": "S93C5370878",
+						"briefInfo": {
+							"id": "S93C5370878",
+							"metadataId": "S93C5370878",
+							"title": "The Rockford Files Movie Collection",
+							"subtitle": "If the Frame Fits. Godfather Knows Best",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "rockford_files_movie_collection_if_the_frame_fits_godfather_knows_best�universal_studios�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=465077912&upc=",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=465077912&upc=",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=465077912&upc="
+							},
+							"publicationDate": "2009"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 2,
+							"totalCopies": 2,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3687354": {
+						"id": "S93C3687354",
+						"briefInfo": {
+							"id": "S93C3687354",
+							"metadataId": "S93C3687354",
+							"title": "An Italian night",
+							"subtitle": "live from the Waldbühne Berlin",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "italian_night_live_from_the_waldbuhne_berlin�3sat�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1076361953&upc=190758793191",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1076361953&upc=190758793191",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1076361953&upc=190758793191"
+							},
+							"publicationDate": "2018"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 2,
+							"totalCopies": 2,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C4607492": {
+						"id": "S93C4607492",
+						"briefInfo": {
+							"id": "S93C4607492",
+							"metadataId": "S93C4607492",
+							"title": "SCTV",
+							"subtitle": "Volume 2",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "sctv_volume_2�john_blanchard�video",
+							"isbns": [
+								"9780738928562",
+								"0738928569"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9780738928562/SC.GIF&client=sfpl&type=xw12&oclc=&upc=826663952094",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9780738928562/MC.GIF&client=sfpl&type=xw12&oclc=&upc=826663952094",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9780738928562/LC.JPG&client=sfpl&type=xw12&oclc=&upc=826663952094"
+							},
+							"publicationDate": "2012"
+						},
+						"availability": {
+							"statusType": "UNAVAILABLE",
+							"availableCopies": 0,
+							"totalCopies": 2,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C5846460": {
+						"id": "S93C5846460",
+						"briefInfo": {
+							"id": "S93C5846460",
+							"metadataId": "S93C5846460",
+							"title": "Cheers",
+							"subtitle": "The Complete Fifth Season",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "cheers_the_complete_fifth_season�cbs_blu_ray�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1377504806&upc=810103687028",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1377504806&upc=810103687028",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1377504806&upc=810103687028"
+							},
+							"publicationDate": "2023"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 3,
+							"totalCopies": 4,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3215117": {
+						"id": "S93C3215117",
+						"briefInfo": {
+							"id": "S93C3215117",
+							"metadataId": "S93C3215117",
+							"title": "Monk",
+							"subtitle": "Season Three",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "monk_season_3�randy_zisk_jerry_levine_michael_zinberg_andrei_bel�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=&upc=025192076718",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=&upc=025192076718",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=&upc=025192076718"
+							},
+							"publicationDate": "2010"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 4,
+							"totalCopies": 5,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3262804": {
+						"id": "S93C3262804",
+						"briefInfo": {
+							"id": "S93C3262804",
+							"metadataId": "S93C3262804",
+							"title": "Cheers",
+							"subtitle": "The Complete Fifth Season",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "cheers_the_complete_fifth_season�paramount_pictures�video",
+							"isbns": [
+								"9781415706893",
+								"1415706891"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781415706893/SC.GIF&client=sfpl&type=xw12&oclc=60345595&upc=097360698947",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781415706893/MC.GIF&client=sfpl&type=xw12&oclc=60345595&upc=097360698947",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781415706893/LC.JPG&client=sfpl&type=xw12&oclc=60345595&upc=097360698947"
+							},
+							"publicationDate": "2005"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 3,
+							"totalCopies": 5,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3530647": {
+						"id": "S93C3530647",
+						"briefInfo": {
+							"id": "S93C3530647",
+							"metadataId": "S93C3530647",
+							"title": "Screenwriting 101",
+							"subtitle": "Mastering the Art of Story",
+							"format": "DVD",
+							"authors": [
+								"Fletcher, Angus"
+							],
+							"groupKey": "screenwriting_101_mastering_the_art_of_story�fletcher_angus�video",
+							"isbns": [
+								"9781629974828",
+								"162997482X"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781629974828/SC.GIF&client=sfpl&type=xw12&oclc=1013197394&upc=",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781629974828/MC.GIF&client=sfpl&type=xw12&oclc=1013197394&upc=",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781629974828/LC.JPG&client=sfpl&type=xw12&oclc=1013197394&upc="
+							},
+							"publicationDate": "2017"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 1,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3320270": {
+						"id": "S93C3320270",
+						"briefInfo": {
+							"id": "S93C3320270",
+							"metadataId": "S93C3320270",
+							"title": "Cinema",
+							"subtitle": "",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "cinema�david_horn�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=&upc=044007629529",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=&upc=044007629529",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=&upc=044007629529"
+							},
+							"publicationDate": "2016"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 1,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C5844205": {
+						"id": "S93C5844205",
+						"briefInfo": {
+							"id": "S93C5844205",
+							"metadataId": "S93C5844205",
+							"title": "Married With Children",
+							"subtitle": "Season Five",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "married_with_children_season_5�elp_communications�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1366109463&upc=683904111685",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1366109463&upc=683904111685",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1366109463&upc=683904111685"
+							},
+							"publicationDate": "2015"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 3,
+							"totalCopies": 3,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C3093697": {
+						"id": "S93C3093697",
+						"briefInfo": {
+							"id": "S93C3093697",
+							"metadataId": "S93C3093697",
+							"title": "Robot Chicken",
+							"subtitle": "Season 5",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "robot_chicken_season_5�adult_swim�video",
+							"isbns": [
+								"9781419891175",
+								"1419891170"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9781419891175/SC.GIF&client=sfpl&type=xw12&oclc=744473019&upc=883929105830",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9781419891175/MC.GIF&client=sfpl&type=xw12&oclc=744473019&upc=883929105830",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9781419891175/LC.JPG&client=sfpl&type=xw12&oclc=744473019&upc=883929105830"
+							},
+							"publicationDate": "2011"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 1,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C2112189": {
+						"id": "S93C2112189",
+						"briefInfo": {
+							"id": "S93C2112189",
+							"metadataId": "S93C2112189",
+							"title": "The Blues",
+							"subtitle": "A Musical Journey",
+							"format": "DVD",
+							"authors": [],
+							"groupKey": "blues_a_musical_journey�sony_music_entertainment�video",
+							"isbns": [
+								"9780738903897",
+								"0738903892"
+							],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=9780738903897/SC.GIF&client=sfpl&type=xw12&oclc=861752554&upc=074645580890",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=9780738903897/MC.GIF&client=sfpl&type=xw12&oclc=861752554&upc=074645580890",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=9780738903897/LC.JPG&client=sfpl&type=xw12&oclc=861752554&upc=074645580890"
+							},
+							"publicationDate": "2003"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 1,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C7432266": {
+						"id": "S93C7432266",
+						"briefInfo": {
+							"id": "S93C7432266",
+							"metadataId": "S93C7432266",
+							"title": "Japanese godfather II",
+							"subtitle": "Japanese godfather III",
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "japanese_godfather_ii_japanese_godfather_iii�sadao_nakajima�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1578877100&upc=",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1578877100&upc=",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1578877100&upc="
+							},
+							"publicationDate": "2026"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 1,
+							"totalCopies": 10,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					},
+					"S93C7406506": {
+						"id": "S93C7406506",
+						"briefInfo": {
+							"id": "S93C7406506",
+							"metadataId": "S93C7406506",
+							"title": "Japanese godfather I",
+							"subtitle": null,
+							"format": "BLURAY",
+							"authors": [],
+							"groupKey": "japanese_godfather_i�sadao_nakajima�video",
+							"isbns": [],
+							"jacket": {
+								"small": "https://secure.syndetics.com/index.aspx?isbn=/SC.GIF&client=sfpl&type=xw12&oclc=1578877072&upc=",
+								"medium": "https://secure.syndetics.com/index.aspx?isbn=/MC.GIF&client=sfpl&type=xw12&oclc=1578877072&upc=",
+								"large": "https://secure.syndetics.com/index.aspx?isbn=/LC.JPG&client=sfpl&type=xw12&oclc=1578877072&upc="
+							},
+							"publicationDate": "2026"
+						},
+						"availability": {
+							"statusType": "AVAILABLE",
+							"availableCopies": 2,
+							"totalCopies": 10,
+							"onOrderCopies": 0,
+							"heldCopies": 0,
+							"libraryUseOnly": false
+						}
+					}
+				}
+			}
+		},
+		"https://gateway.bibliocommons.com/v2/libraries/sfpl/bibs/search?searchType=title&f_FORMAT=DVD%7CBLURAY&query=Zzqx%20Nonexistent%20Film": {
+			"entities": {
+				"bibs": {}
+			}
+		}
+	}
+}

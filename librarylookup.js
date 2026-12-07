@@ -88,7 +88,7 @@ function detailValue(pairs, labelRE) {
 // end, so "The Princess Bride 30th Anniversary Edition DVD" -> "The Princess
 // Bride".
 var DISC_TITLE_JUNK = new RegExp('(?:[\\s+,/&]|\\band\\b)*(?:\\b\\d+-)?\\b(?:dvd|blu-?ray|bd|4k|ultra hd|uhd|hd|digital|' +
-	'widescreen|full ?screen|steelbook|combo pack|box set|\\d+ discs?|' +
+	'widescreen|full ?screen|steelbook|combo pack|box set|\\d+[ -]discs?|' +
 	'(?:\\d+(?:st|nd|rd|th) )?anniversary edition|' +
 	"(?:(?:special|collector'?s|limited|deluxe|extended|unrated|remastered|criterion) )+edition|" +
 	"director'?s cut|edition)\\s*$", 'i');

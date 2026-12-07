@@ -371,11 +371,17 @@ function filterTitleMatches(bibs, wanted) {
 // The work a bib is a copy of. BiblioCommons' groupKey ("title<U+FFFD>
 // main credit<U+FFFD>video") is shared by all of a film's DVDs and Blu-rays but
 // differs between films that share a title, like the 1984 and 2021 "Dune".
-var GROUP_KEY_SEP = '�';
+var GROUP_KEY_SEP = '\uFFFD';
 
+// Which film a title-matched bib is. Only ever compared among bibs that
+// filterTitleMatches already found to share the wanted title, so the
+// credit is what's left to tell them apart. The title part of the key
+// isn't used: it includes the subtitle, which would split an edition like
+// "The Godfather" / "The Coppola Restoration" off from the film itself.
 function workKey(bib) {
 	var info = bib.briefInfo || {};
-	return (info.groupKey || '').toLowerCase() || 'id:'+(bib.id || info.id);
+	var parts = (info.groupKey || '').toLowerCase().split(GROUP_KEY_SEP);
+	return parts[1] || parts[0] || 'id:'+(bib.id || info.id);
 }
 
 // The work's main credit (usually the director) from its groupKey, for
@@ -390,7 +396,7 @@ function workCredit(bib) {
 }
 
 function matchesDirector(bib, directors) {
-	var parts = workKey(bib).split(GROUP_KEY_SEP);
+	var parts = ((bib.briefInfo || {}).groupKey || '').toLowerCase().split(GROUP_KEY_SEP);
 	var credit = parts.length > 1 ? parts[1].split('_') : [];
 	return directors.some(function(d) { return credit.indexOf(d) !== -1; });
 }
@@ -563,7 +569,7 @@ async function doDiscLookup(info) {
 	var upc = /^\d{12,13}$/.test(info.upc || '') ? stripLeadingZeros(info.upc) : null;
 	var titles = (info.titles || []).filter(function(t) { return normalizeTitle(t); });
 	// Directors' surnames, lowercased, for comparing against the credit in
-	// groupKey (e.g. "oppenheimer�christopher_nolan�video").
+	// groupKey (e.g. "oppenheimer<U+FFFD>christopher_nolan<U+FFFD>video").
 	var directors = (info.directors || []).map(function(d) {
 		var parts = normalizeTitle(d).split(' ');
 		return parts[parts.length - 1];
