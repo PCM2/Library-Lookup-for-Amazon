@@ -2,6 +2,8 @@
    BiblioCommons library to check against, persisted to chrome.storage.sync
    so it follows them across Chrome installs. */
 
+/* global LL_LIBRARIES, llResolveLibrary */
+
 function populateOptions() {
 	var select = document.getElementById('librarySelect');
 	LL_LIBRARIES.forEach(function(lib) {

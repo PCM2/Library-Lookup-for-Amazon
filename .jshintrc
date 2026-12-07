@@ -1,0 +1,17 @@
+{
+	"esversion": 11,
+	"browser": true,
+	"devel": true,
+	"undef": true,
+	"unused": true,
+	"eqeqeq": true,
+	"latedef": "nofunc",
+	"freeze": true,
+	"nonew": true,
+	"futurehostile": true,
+	"loopfunc": true,
+	"globals": {
+		"chrome": false,
+		"importScripts": false
+	}
+}

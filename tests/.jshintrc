@@ -1,0 +1,11 @@
+{
+	"esversion": 11,
+	"node": true,
+	"undef": true,
+	"unused": true,
+	"eqeqeq": true,
+	"sub": true,
+	"globals": {
+		"fetch": false
+	}
+}

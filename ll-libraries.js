@@ -4,6 +4,8 @@
    API and search URLs are templated from the slug so there's exactly one
    string per fact. */
 
+/* exported llResolveLibrary, llApiURL, llSearchURL, llRecordURL */
+
 var LL_DEFAULT_SLUG = 'sfpl';
 
 // San Francisco is kept first (it's the default); the rest are alphabetized

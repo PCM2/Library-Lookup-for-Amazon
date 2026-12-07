@@ -1,6 +1,13 @@
 /* Code for the background service worker of Library Lookup */
 
+/* global llResolveLibrary, llApiURL, llSearchURL, llRecordURL */
 importScripts('ll-libraries.js');
+
+// Separates the parts of BiblioCommons' groupKey ("title<U+FFFD>main
+// credit<U+FFFD>video"). The key is shared by all of a film's DVDs and
+// Blu-rays but differs between films that share a title, like the 1984 and
+// 2021 "Dune"; for books, the credit part is the author.
+var GROUP_KEY_SEP = '\uFFFD';
 
 // Converts an ISBN-10 to its equivalent ISBN-13, or passes an ISBN-13 through
 // unchanged. Needed because BiblioCommons' search index doesn't reliably
@@ -367,11 +374,6 @@ function filterTitleMatches(bibs, wanted) {
 	}
 	return loose;
 }
-
-// The work a bib is a copy of. BiblioCommons' groupKey ("title<U+FFFD>
-// main credit<U+FFFD>video") is shared by all of a film's DVDs and Blu-rays but
-// differs between films that share a title, like the 1984 and 2021 "Dune".
-var GROUP_KEY_SEP = '\uFFFD';
 
 // Which film a title-matched bib is. Only ever compared among bibs that
 // filterTitleMatches already found to share the wanted title, so the

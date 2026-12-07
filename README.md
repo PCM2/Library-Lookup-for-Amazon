@@ -51,6 +51,8 @@ node --test tests/
 
 They load the extension's scripts with a fake `chrome` API and a fake Amazon page, and run lookups against SFPL catalog responses recorded in `tests/fixtures/sfpl.json`, so they don't touch the network. After adding or changing a lookup in `tests/scenarios.js`, re-record the responses with `node tests/record-fixtures.js` and review the diff: availability in the recording is frozen, so expected labels may need updating.
 
+To lint, run `jshint .` (settings are in `.jshintrc`, with Node settings for the tests in `tests/.jshintrc`).
+
 ### Changelog
 
 **0.6.1** (2026-12-02)
