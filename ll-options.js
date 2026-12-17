@@ -2,6 +2,8 @@
    BiblioCommons library to check against, persisted to chrome.storage.sync
    so it follows them across Chrome installs. */
 
+/* global LL_LIBRARIES, llResolveLibrary */
+
 function populateOptions() {
 	var select = document.getElementById('librarySelect');
 	LL_LIBRARIES.forEach(function(lib) {
@@ -15,7 +17,10 @@ function populateOptions() {
 async function restoreSelection() {
 	var select = document.getElementById('librarySelect');
 	var stored = await chrome.storage.sync.get('selectedLibrary');
-	select.value = stored.selectedLibrary || LL_DEFAULT_SLUG;
+	// Resolve rather than use the stored slug directly: a library dropped
+	// from LL_LIBRARIES would otherwise leave the menu blank, while the
+	// service worker silently falls back to the default.
+	select.value = llResolveLibrary(stored.selectedLibrary).slug;
 }
 
 async function saveSelection() {

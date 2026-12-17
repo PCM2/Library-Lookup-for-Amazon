@@ -42,7 +42,27 @@ The list of supported libraries lives in `ll-libraries.js`, shared between the b
 
 Amazon occasionally changes its product page UI, which can break how this extension works. If you think you've spotted such an instance, let me know.
 
+### Running the tests
+The tests use Node's built-in test runner (Node 18 or later), with no packages to install:
+
+```
+node --test tests/
+```
+
+They load the extension's scripts with a fake `chrome` API and a fake Amazon page, and run lookups against SFPL catalog responses recorded in `tests/fixtures/sfpl.json`, so they don't touch the network. After adding or changing a lookup in `tests/scenarios.js`, re-record the responses with `node tests/record-fixtures.js` and review the diff: availability in the recording is frozen, so expected labels may need updating.
+
+To lint, run `jshint .` (settings are in `.jshintrc`, with Node settings for the tests in `tests/.jshintrc`).
+
 ### Changelog
+
+**0.6.2** (2026-12-17)
+- When the library doesn't have the edition on the Amazon page, the extension now looks for another edition of the book by title and author, such as the hardcover of an Amazon paperback, and says when the link is to a different edition.
+- Movies that share a title are no longer mixed up. The extension picks the film by its UPC or director. When Amazon names neither, as on some *Dune* pages (David Lynch's 1984 film and Denis Villeneuve's 2021 film), it lists each film with its director instead of choosing one at random. Editions of the same film, such as *The Godfather* and its "Coppola Restoration", are treated as one film.
+- Availability is rechecked after 30 minutes instead of being kept until the browser is restarted, and titles the library doesn't have are also remembered for 30 minutes rather than searched for on every visit.
+- More accurate status labels: "On order" only when no copies have arrived yet, and a separate label for copies that are for in-library use only.
+- The extension now runs only on Amazon product pages, not the cart, checkout or other pages, and requires Chrome 102 or later.
+- Fixes: "2-Disc" is removed from movie titles before searching; lookups that fail no longer leave the page waiting; the options page no longer shows a blank menu if the saved library was removed from the list.
+- Adds automated tests and JSHint settings (see "Running the tests").
 
 **0.6.1** (2026-12-02)
 - Disc pages no longer show a link to a book with the same title as the movie. Library catalogs don't record which book a film was based on, and a shared title isn't enough (the *Dog Soldiers* werewolf movie was linked to Robert Stone's unrelated novel). Disc pages now show only disc links.

@@ -88,7 +88,7 @@ function detailValue(pairs, labelRE) {
 // end, so "The Princess Bride 30th Anniversary Edition DVD" -> "The Princess
 // Bride".
 var DISC_TITLE_JUNK = new RegExp('(?:[\\s+,/&]|\\band\\b)*(?:\\b\\d+-)?\\b(?:dvd|blu-?ray|bd|4k|ultra hd|uhd|hd|digital|' +
-	'widescreen|full ?screen|steelbook|combo pack|box set|\\d+ discs?|' +
+	'widescreen|full ?screen|steelbook|combo pack|box set|\\d+[ -]discs?|' +
 	'(?:\\d+(?:st|nd|rd|th) )?anniversary edition|' +
 	"(?:(?:special|collector'?s|limited|deluxe|extended|unrated|remastered|criterion) )+edition|" +
 	"director'?s cut|edition)\\s*$", 'i');
@@ -167,6 +167,42 @@ function findDiscInfo() {
 	return { upc: upc, titles: titles, format: format, directors: directors };
 }
 
+// For book pages: candidate titles and the authors, sent along with the
+// ISBN so the background can fall back to a title + author search when the
+// library doesn't own this exact edition (e.g. it has the hardcover and
+// this is the paperback). Series names and the like in parentheses are
+// dropped; the part before a colon is a second candidate ("The Ruins: A
+// Novel" -> "The Ruins").
+function findBookInfo() {
+	var titles = [];
+	var titleEl = document.getElementById('productTitle');
+	var title = titleEl ? titleEl.textContent
+		.replace(/\[[^\]]*\]|\([^)]*\)/g, ' ')
+		.replace(/\s+/g, ' ')
+		.trim() : '';
+	if (title) {
+		titles.push(title);
+		var beforeColon = title.split(':')[0].trim();
+		if (beforeColon && beforeColon !== title) {
+			titles.push(beforeColon);
+		}
+	}
+
+	// Byline text reads like "Scott Smith (Author), Jane Doe (Narrator)".
+	var authors = [];
+	var byline = document.getElementById('bylineInfo');
+	if (byline) {
+		var re = /([^,()]+?)\s*\(Author\)/g, am;
+		var text = byline.textContent.replace(/\s+/g, ' ');
+		while ((am = re.exec(text))) {
+			authors.push(am[1].replace(/^\s*by\s+/i, ''));
+		}
+	}
+	authors = authors.map(function(a) { return a.trim(); }).filter(Boolean);
+
+	return { titles: titles, authors: authors };
+}
+
 function insertLink(data) {
 	var div = document.getElementById('bylineInfo');
 	if (!div) {
@@ -190,35 +226,50 @@ function insertLink(data) {
 // Good, the Bad and the Ugly), and older discs often have all-digit ASINs
 // that look like ISBN-10s in the URL. Either would send a disc page down
 // the book path, which finds nothing.
+// Sends a lookup to the service worker. Reading chrome.runtime.lastError
+// marks a failed delivery as handled (e.g. the worker didn't answer), and
+// the try/catch covers tabs left open across an extension update or
+// reload, where sendMessage throws "Extension context invalidated".
+function lookup(message, onData) {
+	try {
+		chrome.runtime.sendMessage(message, function(data) {
+			if (chrome.runtime.lastError) {
+				return;
+			}
+			if (data) {
+				onData(data);
+			}
+		});
+	} catch (err) {
+		// Nothing to show; the next page load gets a fresh content script.
+	}
+}
+
 var disc = findDiscInfo();
 if (disc) {
-	chrome.runtime.sendMessage(
-			{
-			'action' : 'doDiscLookup',
-			'upc' : disc.upc,
-			'titles' : disc.titles,
-			'format' : disc.format,
-			'directors' : disc.directors
-			},
-			function(data) {
-				// Disc links: the page's format first, then the other
-				// format (or a "couldn't check" message).
-				(data && data.links || []).forEach(insertLink);
-			}
+	lookup(
+		{
+		'action' : 'doDiscLookup',
+		'upc' : disc.upc,
+		'titles' : disc.titles,
+		'format' : disc.format,
+		'directors' : disc.directors
+		},
+		function(data) {
+			// Disc links: the page's format first, then the other
+			// format (or a "couldn't check" message).
+			(data.links || []).forEach(insertLink);
+		}
 	);
 } else {
 	var isbn = findISBN();
 	if (isbn) {
-		chrome.runtime.sendMessage(
-				{
-				'action' : 'doLookup',
-				'isbn' : isbn
-				},
-				function(data) {
-					if (data) {
-						insertLink(data);
-					}
-				}
-		);
+		var book = findBookInfo();
+		lookup({
+			'action' : 'doLookup',
+			'isbn' : isbn,
+			'titles' : book.titles,
+			'authors' : book.authors
+		}, insertLink);
 	}
 }
